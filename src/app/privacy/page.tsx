@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import {
   feedAlternates,
   listingIssueUrl,
+  maintainerUrl,
   repoUrl,
   sharedOpenGraph,
 } from "@/lib/site";
@@ -40,7 +41,7 @@ export default function Privacy() {
       <h2>Who runs this site</h2>
       <p>
         This site is run from the UK by{" "}
-        <a className="link" href="https://github.com/hannahro15">
+        <a className="link" href={maintainerUrl}>
           hannahro15
         </a>
         , who decides how the information described here is used. For a privacy
