@@ -19,11 +19,11 @@ const links = [
 ];
 
 const linkClassName =
-  "rounded hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600";
+  "inline-flex min-h-11 items-center rounded text-surface-foreground hover:text-surface-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t border-black/10 py-8 text-sm text-zinc-600">
+    <footer className="mt-auto border-t border-surface-border bg-surface py-8 text-sm text-surface-muted">
       <div className="mx-auto flex max-w-5xl flex-col gap-4 px-6 sm:flex-row sm:items-center sm:justify-between">
         <nav aria-label="Footer">
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
@@ -44,7 +44,7 @@ export function SiteFooter() {
         </nav>
         <p>
           Open source under the{" "}
-          <a className="link" href={`${repoUrl}/blob/main/LICENSE`}>
+          <a className={linkClassName} href={`${repoUrl}/blob/main/LICENSE`}>
             MIT License
           </a>
         </p>

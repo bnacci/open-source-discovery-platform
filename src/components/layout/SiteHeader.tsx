@@ -9,14 +9,14 @@ import logo from "@/app/icon.svg";
 const focusClassName =
   "rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
-const linkClassName = `${focusClassName} hover:underline aria-[current=page]:font-semibold aria-[current=page]:underline aria-[current=page]:underline-offset-4 aria-[current=true]:font-semibold aria-[current=true]:underline aria-[current=true]:underline-offset-4`;
+const linkClassName = `${focusClassName} rounded px-2 py-1 text-surface-foreground hover:text-surface-accent hover:underline aria-[current=page]:font-semibold aria-[current=page]:text-surface-accent aria-[current=page]:underline aria-[current=page]:underline-offset-4 aria-[current=true]:font-semibold aria-[current=true]:text-surface-accent aria-[current=true]:underline aria-[current=true]:underline-offset-4`;
 
 export function SiteHeader() {
   return (
-    <header className="relative border-b border-black/10 py-4">
+    <header className="relative border-b border-surface-border bg-surface py-4 text-surface-foreground">
       <a
         href="#main"
-        className={`${focusClassName} sr-only rounded bg-black font-medium text-white focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2`}
+        className={`${focusClassName} sr-only rounded bg-surface-accent font-medium text-surface focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2`}
       >
         Skip to main content
       </a>

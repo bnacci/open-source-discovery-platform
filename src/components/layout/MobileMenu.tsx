@@ -43,7 +43,7 @@ export function MobileMenu({ linkClassName }: MobileMenuProps) {
         onClick={toggleMenu}
         ref={buttonRef}
         aria-controls="mobile-menu"
-        className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center"
+        className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full text-surface-foreground hover:bg-surface-foreground/10 hover:text-surface-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
         aria-label="Menu"
         aria-expanded={isOpen}
       >
@@ -55,7 +55,7 @@ export function MobileMenu({ linkClassName }: MobileMenuProps) {
           aria-label="Main"
           ref={menuRef}
           onClick={closeMenu}
-          className="absolute top-full right-6 mt-2 flex flex-col items-start rounded border border-black/10 bg-[var(--background)] px-6 py-2 whitespace-nowrap shadow-md"
+          className="absolute top-full right-6 mt-2 flex flex-col items-start rounded border border-surface-border bg-surface px-6 py-2 whitespace-nowrap text-surface-foreground shadow-md"
         >
           <NavLinks
             linkClassName={`${linkClassName} flex min-h-11 items-center`}
