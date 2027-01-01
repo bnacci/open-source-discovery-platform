@@ -188,7 +188,7 @@ export default function FaqPage() {
           Sponsoring doesn&apos;t affect which projects are listed.
         </p>
         <a
-          className="btn focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          className="btn"
           href="https://github.com/sponsors/hannahro15"
         >
           Sponsor hannahro15

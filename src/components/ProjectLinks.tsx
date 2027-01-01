@@ -11,8 +11,7 @@ export function ProjectLinks({ project }: { project: Project }) {
         <NewTabLink
           key={group}
           href={url}
-          // .btn-outline sets its own display, which only ! overrides.
-          className={`${linkLayout} ${group === "beginner" ? "btn-outline inline-flex!" : "link inline-flex"}`}
+          className={`${linkLayout} ${group === "beginner" ? "btn-outline" : "link inline-flex"}`}
         >
           {text} <span className="sr-only">in {project.name}</span>
         </NewTabLink>

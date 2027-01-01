@@ -1,7 +1,16 @@
 ﻿"use client";
 
+import { ChevronDown, Search, SlidersHorizontal } from "lucide-react";
 import { useRef, useState } from "react";
-import { Search, SlidersHorizontal } from "lucide-react";
+import { Button } from "@/components/shared/Button";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { helpTypeLabels, helpTypes } from "@/lib/listingRules";
 import type { ProjectFilterValues } from "@/lib/projectHelpers";
 
@@ -35,11 +44,58 @@ export type ProjectFiltersProps = ProjectFiltersBaseProps &
       }
   );
 
-const controlClassName =
-  "w-full rounded border border-[var(--filter-control-border)] bg-white px-3 py-2 text-base md:text-sm text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-60";
+const ALL = "__all__";
 
-const phoneButtonClassName =
-  "flex min-h-11 items-center justify-center rounded border border-[var(--filter-control-border)] bg-white text-base font-medium text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-60 md:hidden";
+const labelClassName = "text-sm font-medium text-foreground";
+
+function FilterSelect({
+  id,
+  label,
+  allLabel,
+  options,
+  value,
+  disabled,
+  onValueChange,
+}: {
+  id: string;
+  label: string;
+  allLabel: string;
+  options: readonly { value: string; label: string }[];
+  value?: string;
+  disabled: boolean;
+  onValueChange: (value: string) => void;
+}) {
+  const items = [{ value: ALL, label: allLabel }, ...options];
+
+  return (
+    <div className="flex min-w-0 flex-col gap-1.5">
+      <label htmlFor={id} className={labelClassName}>
+        {label}
+      </label>
+      <Select
+        name={id}
+        items={items}
+        // "||" so that an empty string also shows the "All" label.
+        value={value || ALL}
+        onValueChange={(next) =>
+          onValueChange(!next || next === ALL ? "" : String(next))
+        }
+        disabled={disabled}
+      >
+        <SelectTrigger id={id}>
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent alignItemWithTrigger={false}>
+          {items.map((item) => (
+            <SelectItem key={item.value} value={item.value}>
+              {item.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </div>
+  );
+}
 
 export function ProjectFilters({
   searchInputRef,
@@ -66,148 +122,120 @@ export function ProjectFilters({
   return (
     <form
       onSubmit={handleSubmit}
-      className="grid gap-4 rounded-lg border border-[var(--filter-bar-border)] bg-[var(--filter-bar)] p-4 md:grid-cols-2 lg:grid-cols-4"
+      className="grid grid-cols-1 gap-4 rounded-4xl border border-filter-bar-border bg-filter-bar p-4 corner-squircle md:grid-cols-3 md:p-5 lg:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]"
     >
-      <div className="flex flex-col gap-1.5">
-        <label
-          htmlFor="project-filter-q"
-          className="text-sm font-medium text-black/85"
-        >
+      <div className="flex min-w-0 flex-col gap-1.5 md:col-span-full lg:col-span-1">
+        <label htmlFor="project-filter-q" className={labelClassName}>
           Search projects
         </label>
         <div className="flex gap-2">
-          <input
-            ref={searchInputRef}
-            id="project-filter-q"
-            name="project-filter-q"
-            type="search"
-            className={controlClassName}
-            disabled={disabled}
-            value={selected.q ?? ""}
-            onChange={(e) => onChange?.({ q: e.target.value })}
-          />
-          <button
+          <div className="relative min-w-0 flex-1">
+            <Search
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 left-4 hidden size-4 -translate-y-1/2 text-muted md:block"
+            />
+            <Input
+              ref={searchInputRef}
+              id="project-filter-q"
+              name="project-filter-q"
+              type="search"
+              placeholder="Name or keyword"
+              className="h-12 w-full rounded-4xl border-filter-control-border bg-filter-control-background px-4 text-base corner-squircle md:pl-11 dark:bg-filter-control-background"
+              disabled={disabled}
+              value={selected.q ?? ""}
+              onChange={(e) => onChange?.({ q: e.target.value })}
+            />
+          </div>
+          <Button
             type="submit"
+            size="icon"
             aria-label="Search"
-            className={`${phoneButtonClassName} min-w-11 shrink-0`}
+            className="size-12 md:hidden"
             disabled={disabled}
           >
-            <Search aria-hidden="true" className="size-5" />
-          </button>
+            <Search aria-hidden="true" />
+          </Button>
         </div>
       </div>
 
-      <button
+      <Button
         ref={filtersButtonRef}
         type="button"
+        variant="outline"
         aria-controls="project-filter-panel"
         aria-expanded={isOpen}
-        className={`${phoneButtonClassName} gap-2`}
+        className="min-h-12 w-full border-filter-control-border bg-filter-control-background text-foreground md:hidden"
         disabled={disabled}
         onClick={() => setIsOpen(!isOpen)}
       >
         <SlidersHorizontal aria-hidden="true" className="size-5" />
         {appliedCount > 0 ? `Filters (${appliedCount})` : "Filters"}
-      </button>
+        <ChevronDown
+          aria-hidden="true"
+          className={`ml-auto size-4 transition-transform motion-reduce:transition-none ${isOpen ? "rotate-180" : ""}`}
+        />
+      </Button>
 
       {/* On desktop its children are cells of the form's own grid. */}
       <div
         id="project-filter-panel"
-        className={`${isOpen ? "grid" : "hidden"} gap-4 md:contents`}
+        className={`${isOpen ? "grid" : "hidden"} gap-4 transition duration-200 motion-reduce:transition-none md:contents starting:-translate-y-2 starting:opacity-0`}
       >
-        <div className="flex flex-col gap-1.5">
-          <label
-            htmlFor="project-filter-language"
-            className="text-sm font-medium text-black/85"
-          >
-            Language
-          </label>
-          <select
-            id="project-filter-language"
-            name="project-filter-language"
-            className={controlClassName}
-            disabled={disabled}
-            value={selected.language ?? ""}
-            onChange={(e) => onChange?.({ language: e.target.value })}
-          >
-            <option value="">All languages</option>
-            {languages.map((language) => (
-              <option key={language} value={language}>
-                {language}
-              </option>
-            ))}
-          </select>
-        </div>
+        <FilterSelect
+          id="project-filter-language"
+          label="Language"
+          allLabel="All languages"
+          options={languages.map((language) => ({
+            value: language,
+            label: language,
+          }))}
+          value={selected.language}
+          disabled={disabled}
+          onValueChange={(language) => onChange?.({ language })}
+        />
+        <FilterSelect
+          id="project-filter-help"
+          label="Kind of help"
+          allLabel="All kinds of help"
+          options={helpTypes.map((helpType) => ({
+            value: helpType,
+            label: helpTypeLabels[helpType],
+          }))}
+          value={selected.help}
+          disabled={disabled}
+          onValueChange={(help) =>
+            onChange?.({
+              help: (help || undefined) as ProjectFilterValues["help"],
+            })
+          }
+        />
+        <FilterSelect
+          id="project-filter-topic"
+          label="Topic"
+          allLabel="All topics"
+          options={topics.map((topic) => ({ value: topic, label: topic }))}
+          value={selected.topic}
+          disabled={disabled}
+          onValueChange={(topic) => onChange?.({ topic })}
+        />
 
-        <div className="flex flex-col gap-1.5">
-          <label
-            htmlFor="project-filter-help"
-            className="text-sm font-medium text-black/85"
-          >
-            Kind of help
-          </label>
-          <select
-            id="project-filter-help"
-            name="project-filter-help"
-            className={controlClassName}
-            disabled={disabled}
-            value={selected.help ?? ""}
-            onChange={(e) =>
-              onChange?.({
-                help: (e.target.value ||
-                  undefined) as ProjectFilterValues["help"],
-              })
-            }
-          >
-            <option value="">All kinds of help</option>
-            {helpTypes.map((helpType) => (
-              <option key={helpType} value={helpType}>
-                {helpTypeLabels[helpType]}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="flex flex-col gap-1.5">
-          <label
-            htmlFor="project-filter-topic"
-            className="text-sm font-medium text-black/85"
-          >
-            Topic
-          </label>
-          <select
-            id="project-filter-topic"
-            name="project-filter-topic"
-            className={controlClassName}
-            disabled={disabled}
-            value={selected.topic ?? ""}
-            onChange={(e) => onChange?.({ topic: e.target.value })}
-          >
-            <option value="">All topics</option>
-            {topics.map((topic) => (
-              <option key={topic} value={topic}>
-                {topic}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-4 md:col-span-full">
-          <button
-            type="submit"
-            className="btn min-h-11 text-sm font-medium disabled:cursor-not-allowed! disabled:opacity-60"
-            disabled={disabled}
-          >
-            Apply filters
-          </button>
-          <button
+        <div className="flex flex-col-reverse gap-2 border-t border-filter-bar-border pt-4 md:col-span-full md:flex-row md:justify-end md:gap-4">
+          <Button
             type="button"
-            className="link min-h-11 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-60"
+            variant="link"
+            className="min-h-11 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-60"
             disabled={disabled}
             onClick={onClear}
           >
             Clear filters
-          </button>
+          </Button>
+          <Button
+            type="submit"
+            className="w-full md:w-auto"
+            disabled={disabled}
+          >
+            Apply filters
+          </Button>
         </div>
       </div>
     </form>
