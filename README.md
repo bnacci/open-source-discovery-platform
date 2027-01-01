@@ -2,7 +2,7 @@
 
 An open source platform where maintainers list projects that need help, and developers find projects and beginner-friendly issues to contribute to.
 
-![Screenshot of the redesigned home page of Open Source Discovery Platform](.github/screenshots/home.png)
+![Screenshot of the current Open Source Discovery Platform home page](.github/screenshots/home.png)
 
 **Live site:** https://open-source-discovery-platform.vercel.app
 
@@ -12,12 +12,30 @@ Smaller open source projects often struggle to get noticed. The big, popular pro
 
 ## Features
 
+- **Project discovery** with search and filters for language, topic and the kind of help needed
 - **Latest good first issues** on the home page: the newest beginner issues from the listed projects that nobody is assigned to yet
+- **A first pull request guide** at `/first-pr` for people new to open source
+- **Project submissions** at `/projects/submit`, with listing guidance and a preview of the submission form
+- **Light and dark themes**, responsive navigation, project pages and an RSS feed
+- **A themed navigation progress bar** while routes load
 
-## Planned features
+## Colour contrast
 
-- **Home page** with a "New and needs help" feed that puts small projects first, instead of the most popular ones
-- **Projects page** to search projects and filter by language, topic and the kind of help needed
+Theme colour pairs are calculated using WCAG relative sRGB luminance. Ratios are shown to two decimal places.
+
+| Pair                              | Light theme | Dark theme | Minimum |
+| --------------------------------- | ----------: | ---------: | ------: |
+| Main text on page background      |     17.13:1 |    14.48:1 |   4.5:1 |
+| Secondary text on page/card       |      7.24:1 |     5.71:1 |   4.5:1 |
+| Link on page/card                 |      6.41:1 |     5.75:1 |   4.5:1 |
+| Primary button text on fill       |      5.47:1 |     9.59:1 |   4.5:1 |
+| Focus colour on page background   |      3.91:1 |     8.33:1 |     3:1 |
+| Surface text on `--surface`       |     14.63:1 |    14.63:1 |   4.5:1 |
+| `--surface-accent` on `--surface` |      7.86:1 |     7.86:1 |   4.5:1 |
+| Surface border against surface    |      5.71:1 |     3.07:1 |     3:1 |
+| Filter control border on field    |      4.76:1 |     6.96:1 |     3:1 |
+
+The footer keeps its theme illustration over the page background by design. Its links use theme foreground and link colours; the table reports the solid token pairs above.
 
 See all [open issues](https://github.com/hannahro15/open-source-discovery-platform/issues) for the full plan.
 
@@ -26,6 +44,9 @@ See all [open issues](https://github.com/hannahro15/open-source-discovery-platfo
 - Next.js
 - TypeScript
 - Tailwind CSS
+- shadcn components with Base UI
+- Named routes with `@triooo/named-routes`
+- Navigation progress with `nextjs-toploader`
 - Vitest
 - Playwright
 - GitHub Actions
@@ -57,6 +78,13 @@ Contributions are welcome, and first-time contributors especially so.
 As the maintainer, I'll respond to and assign issues as soon as I can, but response times vary.
 
 Please follow our [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Notes for contributors
+
+- Use `route` from `@/routes.generated` for internal links and route URLs. For a new page, regenerate the route module with `npm exec --package=@triooo/named-routes -- named-routes generate`; do not edit `src/routes.generated.ts` by hand. Endpoints without a page are declared in `named-routes.config.mjs`.
+- Shared UI wrappers live in `src/components/ui/` and `src/components/shared/`. Keep their colours aligned with the design tokens in `src/app/globals.css`.
+- `/new-to-open-source` and `/submit-project` permanently redirect to `/first-pr` and `/projects/submit`, respectively.
+- See [CHANGES.md](CHANGES.md) for the current branch changes compared with `main`, including dependency updates.
 
 ## Contributors
 
