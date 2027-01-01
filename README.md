@@ -14,6 +14,24 @@ Smaller open source projects often struggle to get noticed. The big, popular pro
 
 - **Latest good first issues** on the home page: the newest beginner issues from the listed projects that nobody is assigned to yet
 
+## Colour contrast
+
+Theme colour pairs are calculated using WCAG relative sRGB luminance. Ratios are shown to two decimal places.
+
+| Pair                              | Light theme | Dark theme | Minimum |
+| --------------------------------- | ----------: | ---------: | ------: |
+| Main text on page background      |     17.13:1 |    14.48:1 |   4.5:1 |
+| Secondary text on page/card       |      7.24:1 |     5.71:1 |   4.5:1 |
+| Link on page/card                 |      6.41:1 |     5.75:1 |   4.5:1 |
+| Primary button text on fill       |      5.47:1 |     9.59:1 |   4.5:1 |
+| Focus colour on page background   |      3.91:1 |     8.33:1 |     3:1 |
+| Surface text on `--surface`       |     14.63:1 |    14.63:1 |   4.5:1 |
+| `--surface-accent` on `--surface` |      7.86:1 |     7.86:1 |   4.5:1 |
+| Surface border against surface    |      5.71:1 |     3.07:1 |     3:1 |
+| Filter control border on field    |      4.76:1 |     6.96:1 |     3:1 |
+
+The footer keeps its theme illustration over the page background by design. Its links use theme foreground and link colours; the table reports the solid token pairs above.
+
 ## Planned features
 
 - **Home page** with a "New and needs help" feed that puts small projects first, instead of the most popular ones
