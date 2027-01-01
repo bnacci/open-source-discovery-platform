@@ -1,3 +1,4 @@
+import { withNamedRoutes } from "@triooo/named-routes/next";
 import type { NextConfig } from "next";
 
 // Safe browser defaults on every response (#118). A full Content Security
@@ -32,4 +33,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default withNamedRoutes(nextConfig);

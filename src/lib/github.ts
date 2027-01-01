@@ -17,6 +17,10 @@ export type LatestIssue = {
   title: string;
   url: string;
   createdAt: string;
+  number?: number;
+  author?: string;
+  comments?: number;
+  labels?: { name: string; color: string }[];
 };
 
 type IssueSearch = {
