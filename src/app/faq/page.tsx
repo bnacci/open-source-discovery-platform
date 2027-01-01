@@ -35,7 +35,7 @@ export default function FaqPage() {
         </p>
       </div>
 
-      <div className="mx-auto max-w-2xl divide-y divide-black/10 rounded-lg border border-black/10 bg-white px-6">
+      <div className="mx-auto max-w-2xl divide-y divide-border rounded-lg border border-border bg-card px-6">
         <section className="py-6">
           <h2 className="mt-0">What is this site?</h2>
           <p>
@@ -175,23 +175,20 @@ export default function FaqPage() {
 
       <section
         id="support"
-        className="mx-auto mt-8 max-w-2xl rounded-lg border border-black/10 bg-white p-6"
+        className="mx-auto mt-8 max-w-2xl rounded-lg border border-border bg-card p-6"
       >
         <h2 className="mt-0">Support hannahro15&apos;s open source work</h2>
         <p className="mb-3">
           Open Source Discovery Platform is free, with no ads or tracking.
-          It&apos;s run by one person, hannahro15, the site owner, in their spare
-          time. If it&apos;s helped you, you can sponsor hannahro15 on GitHub.
-          Sponsorship supports the time hannahro15 spends on all their open
-          source work, not just this project.
+          It&apos;s run by one person, hannahro15, the site owner, in their
+          spare time. If it&apos;s helped you, you can sponsor hannahro15 on
+          GitHub. Sponsorship supports the time hannahro15 spends on all their
+          open source work, not just this project.
         </p>
         <p className="mb-4">
           Sponsoring doesn&apos;t affect which projects are listed.
         </p>
-        <a
-          className="btn"
-          href="https://github.com/sponsors/hannahro15"
-        >
+        <a className="btn" href="https://github.com/sponsors/hannahro15">
           Sponsor hannahro15
         </a>
       </section>

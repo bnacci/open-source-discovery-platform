@@ -55,7 +55,7 @@ export function MobileMenu({ linkClassName }: MobileMenuProps) {
           aria-label="Main"
           ref={menuRef}
           onClick={closeMenu}
-          className="absolute top-full right-6 mt-2 flex flex-col items-start rounded border border-surface-border bg-surface px-6 py-2 whitespace-nowrap text-surface-foreground shadow-md"
+          className="absolute top-full right-6 z-20 mt-2 flex flex-col items-start rounded border border-surface-border bg-surface px-6 py-2 whitespace-nowrap text-surface-foreground shadow-md"
         >
           <NavLinks
             linkClassName={`${linkClassName} flex min-h-11 items-center`}

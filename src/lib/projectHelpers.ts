@@ -4,9 +4,7 @@ import { helpTypeLabels, helpTypes, type HelpType } from "@/lib/listingRules";
 import { siteUrl } from "@/lib/site";
 import { route } from "@/routes.generated";
 
-export type { HelpType } from "@/lib/listingRules";
-
-export const issueGroups = ["beginner", "helpWanted"] as const;
+const issueGroups = ["beginner", "helpWanted"] as const;
 
 export type IssueGroup = (typeof issueGroups)[number];
 

@@ -15,6 +15,7 @@ Closes #
 - [ ] `npm run lint` passes
 - [ ] `npm run typecheck` passes
 - [ ] `npm run build` passes
+- [ ] `npm test` passes
 
 ## Screenshots
 

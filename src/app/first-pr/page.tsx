@@ -89,8 +89,7 @@ const resources = [
   },
 ];
 
-const cardClassName =
-  "rounded-4xl corner-squircle border border-border bg-card";
+const cardClassName = "rounded-xl border border-border bg-card";
 
 export default function NewToOpenSourcePage() {
   return (
@@ -174,7 +173,7 @@ export default function NewToOpenSourcePage() {
           </ul>
         </section>
 
-        <div className="flex flex-col items-center gap-4 rounded-4xl bg-project-band px-6 py-10 text-center corner-squircle">
+        <div className="flex flex-col items-center gap-4 rounded-xl bg-project-band px-6 py-10 text-center">
           <p className="m-0 text-xl font-semibold text-heading">
             Ready to find a project?
           </p>

@@ -16,7 +16,6 @@ import type { ProjectFilterValues } from "@/lib/projectHelpers";
 
 interface ProjectFiltersBaseProps {
   languages: readonly string[];
-  topics: readonly string[];
 }
 
 // The disabled version is the loading fallback on the projects page: the
@@ -100,7 +99,6 @@ function FilterSelect({
 export function ProjectFilters({
   searchInputRef,
   languages,
-  topics,
   selected = {},
   appliedCount = 0,
   onChange,
@@ -108,7 +106,7 @@ export function ProjectFilters({
   onClear,
   disabled = false,
 }: ProjectFiltersProps) {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(true);
   const filtersButtonRef = useRef<HTMLButtonElement>(null);
 
   function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
@@ -122,7 +120,7 @@ export function ProjectFilters({
   return (
     <form
       onSubmit={handleSubmit}
-      className="grid grid-cols-1 gap-4 rounded-4xl border border-filter-bar-border bg-filter-bar p-4 corner-squircle md:grid-cols-3 md:p-5 lg:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]"
+      className="grid grid-cols-1 gap-4 rounded-xl border border-filter-bar-border bg-filter-bar p-4 md:grid-cols-2 md:p-5 lg:grid-cols-[minmax(0,1.4fr)_repeat(2,minmax(0,1fr))]"
     >
       <div className="flex min-w-0 flex-col gap-1.5 md:col-span-full lg:col-span-1">
         <label htmlFor="project-filter-q" className={labelClassName}>
@@ -140,7 +138,7 @@ export function ProjectFilters({
               name="project-filter-q"
               type="search"
               placeholder="Name or keyword"
-              className="h-12 w-full rounded-4xl border-filter-control-border bg-filter-control-background px-4 text-base corner-squircle md:pl-11 dark:bg-filter-control-background"
+              className="h-11 min-h-11 w-full rounded-lg border-filter-control-border bg-filter-control-background px-4 text-base md:pl-11 dark:bg-filter-control-background"
               disabled={disabled}
               value={selected.q ?? ""}
               onChange={(e) => onChange?.({ q: e.target.value })}
@@ -150,7 +148,7 @@ export function ProjectFilters({
             type="submit"
             size="icon"
             aria-label="Search"
-            className="size-12 md:hidden"
+            className="size-11 md:hidden"
             disabled={disabled}
           >
             <Search aria-hidden="true" />
@@ -164,7 +162,7 @@ export function ProjectFilters({
         variant="outline"
         aria-controls="project-filter-panel"
         aria-expanded={isOpen}
-        className="min-h-12 w-full border-filter-control-border bg-filter-control-background text-foreground md:hidden"
+        className="min-h-11 w-full border-filter-control-border bg-filter-control-background text-foreground md:hidden"
         disabled={disabled}
         onClick={() => setIsOpen(!isOpen)}
       >
@@ -209,16 +207,6 @@ export function ProjectFilters({
             })
           }
         />
-        <FilterSelect
-          id="project-filter-topic"
-          label="Topic"
-          allLabel="All topics"
-          options={topics.map((topic) => ({ value: topic, label: topic }))}
-          value={selected.topic}
-          disabled={disabled}
-          onValueChange={(topic) => onChange?.({ topic })}
-        />
-
         <div className="flex flex-col-reverse gap-2 border-t border-filter-bar-border pt-4 md:col-span-full md:flex-row md:justify-end md:gap-4">
           <Button
             type="button"

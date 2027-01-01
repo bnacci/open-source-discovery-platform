@@ -36,7 +36,7 @@ export default function SubmitProject() {
       </div>
 
       <div className="mx-auto">
-        <div className="mb-8 rounded-4xl border border-filter-bar-border bg-filter-bar px-5 py-4 text-center text-foreground corner-squircle">
+        <div className="mb-8 rounded-xl border border-filter-bar-border bg-filter-bar px-5 py-4 text-center text-foreground">
           <p className="m-0">
             <strong>Submissions aren&apos;t open yet.</strong> You can look at
             the form now to see what it asks for.
@@ -44,10 +44,10 @@ export default function SubmitProject() {
         </div>
 
         <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-[minmax(0,32rem)_minmax(0,1fr)]">
-          <aside className="rounded-4xl border border-border p-6 text-sm text-muted corner-squircle md:order-last">
+          <aside className="rounded-xl border border-border p-6 text-sm text-muted md:order-last">
             <ListingRequirements />
           </aside>
-          <div className="rounded-4xl border border-border bg-card p-6 corner-squircle md:p-8">
+          <div className="rounded-xl border border-border bg-card p-6 md:p-8">
             <SubmitProjectForm />
           </div>
         </div>

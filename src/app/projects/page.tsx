@@ -39,15 +39,13 @@ export const metadata: Metadata = {
 function ProjectsFallback({
   projects,
   languages,
-  topics,
 }: {
   projects: readonly Project[];
   languages: readonly string[];
-  topics: readonly string[];
 }) {
   return (
     <>
-      <ProjectFilters disabled languages={languages} topics={topics} />
+      <ProjectFilters disabled languages={languages} />
       <p className="mt-4 text-sm text-muted">
         {projects.length} {projects.length === 1 ? "project" : "projects"} found
       </p>
@@ -87,7 +85,7 @@ export default async function Projects() {
         </p>
       </div>
       {projects.length === 0 ? (
-        <div className="mx-auto mt-8 max-w-lg rounded-lg border border-border bg-card p-8 text-center">
+        <div className="mx-auto mt-8 max-w-lg rounded-xl border border-border bg-card p-8 text-center">
           <p className="text-base font-medium">No projects yet.</p>
           <p className="mt-2 text-sm text-muted">
             Be the first to share an open source repository.{" "}
@@ -99,11 +97,7 @@ export default async function Projects() {
       ) : (
         <Suspense
           fallback={
-            <ProjectsFallback
-              projects={projects}
-              languages={languages}
-              topics={topics}
-            />
+            <ProjectsFallback projects={projects} languages={languages} />
           }
         >
           <ProjectsBrowser

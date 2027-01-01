@@ -28,7 +28,7 @@ describe("projects page loading fallback", () => {
     expect(screen.getByLabelText("Search projects")).toBeDisabled();
     expect(screen.getByLabelText("Language")).toBeDisabled();
     expect(screen.getByLabelText("Kind of help")).toBeDisabled();
-    expect(screen.getByLabelText("Topic")).toBeDisabled();
+    expect(screen.queryByLabelText("Topic")).not.toBeInTheDocument();
     for (const name of [
       "Search",
       "Filters",
@@ -37,10 +37,9 @@ describe("projects page loading fallback", () => {
     ]) {
       expect(screen.getByRole("button", { name })).toBeDisabled();
     }
-    // Folded on phones, as the live bar is at first.
     expect(screen.getByRole("button", { name: "Filters" })).toHaveAttribute(
       "aria-expanded",
-      "false",
+      "true",
     );
 
     const count = screen.getByText(

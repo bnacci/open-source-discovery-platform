@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { ProjectDetails } from "@/components/projects/ProjectDetails";
 import { route } from "@/routes.generated";
 import { ogImageSize } from "@/lib/og";
@@ -10,6 +9,9 @@ import {
   getProjects,
 } from "@/lib/projects";
 import { feedAlternates, openGraphWithoutImage, siteName } from "@/lib/site";
+
+export const ensureStatic = "navigation";
+export const instant = false;
 
 export function generateStaticParams() {
   return getProjects().map((project) => ({ slug: project.slug }));
@@ -50,40 +52,10 @@ export async function generateMetadata({
   };
 }
 
-function ProjectDetailsSkeleton() {
-  return (
-    <div role="status" className="min-h-110">
-      <span className="sr-only">Loading project details…</span>
-      <div
-        aria-hidden="true"
-        className="animate-pulse motion-reduce:animate-none"
-      >
-        <div className="mb-6 h-5 w-52 rounded bg-border" />
-        <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
-          <div className="flex items-center gap-4">
-            <div className="size-16 rounded-xl bg-border" />
-            <div className="h-9 w-1/2 max-w-sm rounded bg-border" />
-          </div>
-          <div className="mt-5 space-y-2">
-            <div className="h-4 max-w-2xl rounded bg-border" />
-            <div className="h-4 w-3/5 rounded bg-border" />
-          </div>
-        </div>
-        <div className="mt-8 grid gap-8 md:grid-cols-[minmax(0,1fr)_17rem]">
-          <div className="h-56 rounded-xl border border-border bg-card" />
-          <div className="h-40 rounded-xl border border-border bg-card" />
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
   return (
     <div className="page text-left">
-      <Suspense fallback={<ProjectDetailsSkeleton />}>
-        <ProjectDetails params={params} />
-      </Suspense>
+      <ProjectDetails params={params} />
     </div>
   );
 }

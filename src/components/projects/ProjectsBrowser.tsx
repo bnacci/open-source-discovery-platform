@@ -83,7 +83,6 @@ export function ProjectsBrowser({
     <>
       <ProjectFilters
         languages={languages}
-        topics={topics}
         selected={draft.values}
         appliedCount={Object.values(selected).filter(Boolean).length}
         onChange={(patch) =>

@@ -21,7 +21,7 @@ export function ProjectTags({ project }: ProjectTagsProps) {
           {project.helpTypes.map((helpType) => (
             <li
               key={helpType}
-              className="chip rounded-md border border-help-chip-border bg-card text-help-chip-foreground"
+              className="chip border border-help-chip-border bg-card text-help-chip-foreground"
             >
               {helpTypeLabels[helpType]}
             </li>
@@ -32,7 +32,7 @@ export function ProjectTags({ project }: ProjectTagsProps) {
         <div>
           <ul className="chip-list" aria-label="Built with">
             {project.language ? (
-              <li className="chip rounded-md border border-border bg-card">
+              <li className="chip border border-border bg-card">
                 <span
                   aria-hidden="true"
                   className="mr-1.5 inline-block size-2 rounded-full align-middle"
@@ -44,10 +44,7 @@ export function ProjectTags({ project }: ProjectTagsProps) {
               </li>
             ) : null}
             {frameworks.map((framework) => (
-              <li
-                key={framework}
-                className="chip rounded-md border border-border bg-card"
-              >
+              <li key={framework} className="chip border border-border bg-card">
                 {framework}
               </li>
             ))}

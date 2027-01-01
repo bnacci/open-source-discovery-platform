@@ -60,16 +60,24 @@ If you can no longer work on an issue, comment to say so, and it will be unassig
 
 - `src/app/`: routes, pages and layouts.
 - `src/components/`: shared UI components, with site-specific components grouped below.
+  - `home/`: sections of the home page.
   - `layout/`: site header, footer and navigation.
   - `projects/`: project browsing, filtering, cards and details.
+  - `shared/`: components used across the site, such as `Button`.
   - `submit/`: project submission form and listing requirements.
+  - `ui/`: the basic buttons and form fields built on Base UI.
   - Keep reusable components such as `JsonLd` and `RelativeDate` in `src/components/` itself.
+- `src/hooks/`: shared React hooks.
+- `src/providers/`: wrappers around the whole site.
 - `src/lib/`: shared utilities and application logic.
 - `src/data/`: project data and other static data.
 
 Keep component tests next to their components. Put new components in the folder for the part of the site they belong to.
 
 ## Code conventions
+
+- Use `Button` from `src/components/shared/Button.tsx` instead of creating a new button style.
+- Use `route()` from `src/routes.generated.ts` for links between pages. `npm run dev` and `npm run build` update that file; don't edit it by hand.
 
 ### Page titles
 
@@ -135,6 +143,7 @@ Check that these pass:
 npm run lint
 npm run typecheck
 npm run build
+npm test
 ```
 
 ### Common problems

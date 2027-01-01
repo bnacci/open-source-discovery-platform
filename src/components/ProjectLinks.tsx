@@ -12,7 +12,7 @@ export function ProjectLinks({ project }: { project: Project }) {
         <NewTabLink
           key={group}
           href={url}
-          className={`${linkLayout} inline-flex ${group === "beginner" ? "btn-outline" : "link"}`}
+          className={`${linkLayout} btn-outline inline-flex`}
         >
           {text} <span className="sr-only">in {project.name}</span>
         </NewTabLink>

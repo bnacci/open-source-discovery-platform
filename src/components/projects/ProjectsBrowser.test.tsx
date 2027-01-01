@@ -126,7 +126,8 @@ describe("ProjectsBrowser", () => {
 
     expect(screen.getByLabelText("Search projects")).toBeInTheDocument();
     expect(screen.getByLabelText("Language")).toBeInTheDocument();
-    expect(screen.getByLabelText("Topic")).toBeInTheDocument();
+    expect(screen.getByLabelText("Kind of help")).toBeInTheDocument();
+    expect(screen.queryByLabelText("Topic")).not.toBeInTheDocument();
   });
 
   it("displays project count", () => {
@@ -332,9 +333,9 @@ describe("ProjectsBrowser", () => {
     });
 
     expect(input).toHaveValue("");
-    expect(screen.getByRole("combobox", { name: "Topic" })).toHaveTextContent(
-      "music",
-    );
+    expect(
+      screen.getByRole("button", { name: "Remove filter: music" }),
+    ).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "Music Player" }),
     ).toBeInTheDocument();
@@ -412,15 +413,12 @@ describe("ProjectsBrowser", () => {
     await user.type(screen.getByLabelText("Search projects"), "a");
     await selectFilter(user, "Language", "C++");
     await selectFilter(user, "Kind of help", "Docs and writing");
-    await selectFilter(user, "Topic", "data");
     expect(screen.getByText("2 projects found")).toBeInTheDocument();
     expect(window.location.search).toBe("");
 
     await apply(user);
     expect(screen.getByText("1 project found")).toBeInTheDocument();
-    expect(window.location.search).toBe(
-      "?language=C%2B%2B&topic=data&help=docs&q=a",
-    );
+    expect(window.location.search).toBe("?language=C%2B%2B&help=docs&q=a");
   });
 
   it.each([
@@ -467,7 +465,7 @@ describe("ProjectsBrowser", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("opens and closes the filters by keyboard, and closes them once applied", async () => {
+  it("starts open, can close and reopen, and closes once applied", async () => {
     const user = userEvent.setup();
     render(
       <ProjectsBrowser
@@ -481,22 +479,19 @@ describe("ProjectsBrowser", () => {
     const panel = document.getElementById(
       toggle.getAttribute("aria-controls") ?? "",
     );
-    expect(panel).toContainElement(screen.getByLabelText("Topic"));
+    expect(panel).toContainElement(screen.getByLabelText("Language"));
     expect(panel).not.toContainElement(
       screen.getByLabelText("Search projects"),
     );
-    expect(toggle).toHaveAttribute("aria-expanded", "false");
-    expect(panel).toHaveClass("hidden", "md:contents");
-
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    expect(panel).toHaveClass("grid", "md:contents");
     toggle.focus();
+    await user.keyboard("{Enter}");
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(panel).toHaveClass("hidden");
     await user.keyboard("{Enter}");
     expect(toggle).toHaveAttribute("aria-expanded", "true");
     expect(panel).not.toHaveClass("hidden");
-    await user.keyboard("{Enter}");
-    expect(toggle).toHaveAttribute("aria-expanded", "false");
-
-    await user.keyboard("{Enter}");
-    await selectFilter(user, "Topic", "music");
     await apply(user);
     expect(toggle).toHaveAttribute("aria-expanded", "false");
     expect(panel).toHaveClass("hidden");
@@ -552,8 +547,8 @@ describe("ProjectsBrowser", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("filters by topic", async () => {
-    const user = userEvent.setup();
+  it("filters by topic from a topic tag URL", () => {
+    window.history.replaceState(null, "", "/projects?topic=music");
     render(
       <ProjectsBrowser
         projects={mockProjects}
@@ -561,9 +556,6 @@ describe("ProjectsBrowser", () => {
         topics={mockTopics}
       />,
     );
-
-    await selectFilter(user, "Topic", "music");
-    await apply(user);
 
     expect(
       screen.getByRole("link", { name: "Music Player" }),
@@ -574,6 +566,7 @@ describe("ProjectsBrowser", () => {
   });
 
   it("combines multiple filters with AND logic", async () => {
+    window.history.replaceState(null, "", "/projects?topic=music");
     const user = userEvent.setup();
     render(
       <ProjectsBrowser
@@ -584,7 +577,6 @@ describe("ProjectsBrowser", () => {
     );
 
     await selectFilter(user, "Language", "C++");
-    await selectFilter(user, "Topic", "music");
     await apply(user);
 
     expect(

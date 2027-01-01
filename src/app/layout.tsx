@@ -62,7 +62,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             height={2}
           />
           <SiteHeader />
-          <main id="main">{children}</main>
+          <main id="main" className="pt-16 noscript:pt-0">
+            {children}
+          </main>
           <SiteFooter />
         </AppProvider>
       </body>

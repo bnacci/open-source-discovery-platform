@@ -23,9 +23,8 @@ export default function GlobalError({ retry }: { retry: () => void }) {
             Try again
           </Button>{" "}
           {/* A full page load, since the root layout itself has failed. */}
-          <Button isLink href="/" variant="outline">
-            Go to the home page
-          </Button>
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+          <a href="/">Go to the home page</a>
         </p>
       </body>
     </html>

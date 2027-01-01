@@ -21,7 +21,7 @@ export function ProjectCard({ project }: { project: Project }) {
   const frameworks = project.frameworks ?? [];
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-4xl border border-border bg-card text-left text-foreground corner-squircle">
+    <article className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card text-left text-foreground">
       <div className="flex flex-1 gap-3 px-4 py-4">
         {/* Repository icon, the same size as the issue icon in the list. */}
         <svg
@@ -37,13 +37,15 @@ export function ProjectCard({ project }: { project: Project }) {
         </svg>
 
         <div className="min-w-0 flex-1">
-          <h2 className="m-0 text-base leading-snug font-semibold text-heading">
+          <h2 className="m-0 text-xl leading-snug font-semibold text-heading">
             <Link href={getProjectPath(project)} className={linkClassName}>
               {project.name}
             </Link>
           </h2>
-          {owner ? <p className="text-xs text-muted">By {owner}</p> : null}
-          <p className="mt-2 text-sm leading-relaxed">{project.description}</p>
+          {owner ? <p className="text-sm text-muted">By {owner}</p> : null}
+          <p className="mt-2 text-[0.9375rem] leading-relaxed">
+            {project.description}
+          </p>
 
           <ul
             role="list"
@@ -79,7 +81,7 @@ export function ProjectCard({ project }: { project: Project }) {
             </ul>
           ) : null}
 
-          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
             {project.language || frameworks.length > 0 ? (
               <ul
                 role="list"
@@ -117,7 +119,7 @@ export function ProjectCard({ project }: { project: Project }) {
         </div>
       </div>
 
-      <div className="border-t border-border bg-project-band px-4 py-3 text-xs text-muted">
+      <div className="border-t border-border bg-project-band px-4 py-3 text-sm text-muted">
         <ProjectLinks project={project} />
       </div>
     </article>

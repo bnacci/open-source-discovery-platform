@@ -26,8 +26,8 @@ export function HomePage({
       />
 
       {/* Hero */}
-      <section className="home-illustration relative flex min-h-136 w-full items-center px-6 pt-28 pb-16">
-        <div className="relative z-1 mx-auto w-full max-w-4xl text-center">
+      <section className="px-6 pt-16">
+        <div className="mx-auto w-full max-w-4xl text-center">
           <h1 className="mb-5 text-[min(2rem,12.5vw)] leading-tight md:text-[2.75rem]">
             Find small open source projects that need{" "}
             <span className="font-bold text-primary">contributors</span>
@@ -48,13 +48,9 @@ export function HomePage({
             </Button>
           </div>
         </div>
-
-        <div className="absolute inset-0 size-full bg-linear-to-t from-background to-transparent"></div>
       </section>
 
-      <div className="container mx-auto">
-        <HomeSections issues={issues} projectCount={projects.length} />
-      </div>
+      <HomeSections issues={issues} projectCount={projects.length} />
     </div>
   );
 }

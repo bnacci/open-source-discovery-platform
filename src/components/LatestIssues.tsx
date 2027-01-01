@@ -2,7 +2,6 @@
 
 import { MessageSquare } from "lucide-react";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { route } from "@/routes.generated";
 import { NewTabLink } from "@/components/NewTabLink";
 import { RelativeDate } from "@/components/RelativeDate";
@@ -55,15 +54,7 @@ export function LatestIssues({
         New beginner issues that nobody is assigned to yet
       </p>
 
-      <div
-        style={{ "--step": 1 } as CSSProperties}
-        className="hw-rise my-8 overflow-hidden rounded-4xl border border-border bg-card text-left corner-squircle"
-      >
-        <p className="flex items-center gap-2 border-b border-border bg-project-band px-4 py-3 text-sm font-semibold text-heading">
-          <IssueOpenIcon className="size-4" />
-          {issues.length} Open
-        </p>
-
+      <div className="hw-rise my-8 overflow-hidden rounded-xl border border-border bg-card text-left">
         <ul role="list" className="list-none divide-y divide-border">
           {issues.map(
             ({
@@ -111,7 +102,7 @@ export function LatestIssues({
                       ))}
                     </ul>
                   )}
-                  <p className="mt-1 flex flex-wrap items-center gap-x-1.5 text-xs text-muted">
+                  <p className="mt-1 flex flex-wrap items-center gap-x-1.5 text-sm text-muted">
                     <Link
                       href={getProjectPath(project)}
                       className={linkClassName}
