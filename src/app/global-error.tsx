@@ -1,5 +1,8 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
+import { route } from "@/routes.generated";
+
 // Replaces the root layout when it fails, so it has its own <html> and
 // <body> and doesn't rely on the site's styles.
 export default function GlobalError({ retry }: { retry: () => void }) {
@@ -17,12 +20,11 @@ export default function GlobalError({ retry }: { retry: () => void }) {
         <h1>Something went wrong</h1>
         <p>The site couldn&apos;t be loaded. Please try again.</p>
         <p>
-          <button type="button" onClick={() => retry()}>
+          <Button type="button" onClick={() => retry()}>
             Try again
-          </button>{" "}
+          </Button>{" "}
           {/* A full page load, since the root layout itself has failed. */}
-          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-          <a href="/">Go to the home page</a>
+          <a href={route("home")}>Go to the home page</a>
         </p>
       </body>
     </html>

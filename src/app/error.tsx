@@ -1,7 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect } from "react";
+import { Button as SharedButton } from "@/components/shared/Button";
+import { route } from "@/routes.generated";
 
 // Only a fixed message is shown: the error itself may contain details
 // that visitors shouldn't see.
@@ -23,12 +24,12 @@ export default function Error({
         <p>This page couldn&apos;t be loaded. Please try again.</p>
       </div>
       <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
-        <button type="button" className="btn" onClick={() => retry()}>
+        <SharedButton type="button" onClick={() => retry()}>
           Try again
-        </button>
-        <Link href="/" className="btn-outline">
+        </SharedButton>
+        <SharedButton isLink href={route("home")} variant="outline">
           Go to the home page
-        </Link>
+        </SharedButton>
       </div>
     </div>
   );
