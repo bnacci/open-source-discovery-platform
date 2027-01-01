@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { NewTabLink } from "@/components/NewTabLink";
+import { route } from "@/routes.generated";
 import type { ProjectGuides } from "@/lib/github";
 import { getIssueLinks, type Project } from "@/lib/projectHelpers";
 
@@ -15,43 +16,65 @@ export function BeforeYouStart({
     ({ group }) => group === "beginner",
   );
 
+  const steps = [
+    guides.contributing ? (
+      <>
+        Read{" "}
+        <NewTabLink href={guides.contributing} className="link">
+          {project.name}&apos;s contributing guide
+        </NewTabLink>
+      </>
+    ) : null,
+    guides.codeOfConduct ? (
+      <>
+        Read{" "}
+        <NewTabLink href={guides.codeOfConduct} className="link">
+          {project.name}&apos;s Code of Conduct
+        </NewTabLink>
+      </>
+    ) : null,
+    <>
+      Pick{" "}
+      <NewTabLink
+        href={beginnerIssues?.url ?? `${project.repoUrl}/issues`}
+        className="link"
+      >
+        {beginnerIssues ? "a good first issue" : "an issue"}
+      </NewTabLink>{" "}
+      and ask to be assigned before you start
+    </>,
+  ].filter(Boolean);
+
   return (
-    <section aria-labelledby="before-you-start">
-      <h2 id="before-you-start">Before you start</h2>
-      <ul className="max-w-2xl list-disc space-y-2 pl-6">
-        {guides.contributing ? (
-          <li>
-            Read{" "}
-            <NewTabLink href={guides.contributing} className="link">
-              {project.name}&apos;s contributing guide
-            </NewTabLink>
+    <section aria-labelledby="before-you-start" className="mt-10">
+      <h2
+        id="before-you-start"
+        className="m-0 text-xl font-semibold text-heading"
+      >
+        Before you start
+      </h2>
+      <ol
+        role="list"
+        className="mt-4 list-none divide-y divide-border rounded-xl border border-border bg-card px-5"
+      >
+        {steps.map((step, index) => (
+          <li key={index} className="flex gap-4 py-4">
+            <span
+              aria-hidden="true"
+              className="grid size-6 shrink-0 place-items-center rounded-full bg-chip-background text-xs font-semibold text-chip-foreground"
+            >
+              {index + 1}
+            </span>
+            <span className="min-w-0">{step}</span>
           </li>
-        ) : null}
-        {guides.codeOfConduct ? (
-          <li>
-            Read{" "}
-            <NewTabLink href={guides.codeOfConduct} className="link">
-              {project.name}&apos;s Code of Conduct
-            </NewTabLink>
-          </li>
-        ) : null}
-        <li>
-          Pick{" "}
-          <NewTabLink
-            href={beginnerIssues?.url ?? `${project.repoUrl}/issues`}
-            className="link"
-          >
-            {beginnerIssues ? "a good first issue" : "an issue"}
-          </NewTabLink>{" "}
-          and ask to be assigned before you start
-        </li>
-        <li>
-          New to open source?{" "}
-          <Link href="/new-to-open-source" className="link">
-            Read the steps
-          </Link>
-        </li>
-      </ul>
+        ))}
+      </ol>
+      <p className="mt-4 text-sm text-muted">
+        New to open source?{" "}
+        <Link href={route("first-pr")} className="link">
+          Read the steps
+        </Link>
+      </p>
     </section>
   );
 }

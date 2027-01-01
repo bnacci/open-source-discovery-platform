@@ -134,6 +134,10 @@ describe("GitHub details", () => {
       html_url: `https://github.com/octocat/x/issues/${day}`,
       created_at: `2026-12-${day}T10:00:00Z`,
       assignees,
+      number: day,
+      comments: 2,
+      user: { login: "octocat" },
+      labels: [{ name: "good first issue", color: "7057ff" }],
     });
 
     /** Answers the search for "easy" in each repository, and no other. */
@@ -167,10 +171,19 @@ describe("GitHub details", () => {
           title: "Newest",
           url: "https://github.com/octocat/x/issues/28",
           createdAt: "2026-12-28T10:00:00Z",
+          number: 28,
+          author: "octocat",
+          comments: 2,
+          labels: [{ name: "good first issue", color: "7057ff" }],
         },
         expect.objectContaining({ project: listed[1], title: "Free" }),
         expect.objectContaining({ project: listed[3], title: "Third" }),
       ]);
+      expect(
+        fetchMock.mock.calls.filter(([url]) =>
+          String(url).includes("/labels?per_page=100"),
+        ),
+      ).toHaveLength(0);
     });
 
     it("leaves out a project without a free issue or an answer", async () => {
