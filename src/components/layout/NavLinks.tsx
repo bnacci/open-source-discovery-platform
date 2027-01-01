@@ -19,7 +19,7 @@ export function NavLinks({ linkClassName }: NavLinksProps) {
       aria-current={
         pathname === href
           ? "page"
-          : href !== "/" && pathname.startsWith(href + "/")
+          : href !== "/" && pathname.startsWith(`${href}/`)
             ? "true"
             : undefined
       }
