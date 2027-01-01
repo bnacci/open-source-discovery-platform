@@ -1,5 +1,6 @@
 import { getProjectPath, getProjects } from "@/lib/projects";
 import { siteDescription, siteName, siteUrl } from "@/lib/site";
+import { route } from "@/routes.generated";
 
 function escapeXml(value: string): string {
   return value
@@ -32,8 +33,8 @@ export function GET() {
   <channel>
     <title>${escapeXml(siteName)}</title>
     <description>${escapeXml(siteDescription)}</description>
-    <link>${escapeXml(siteUrl)}</link>
-    <atom:link href="${escapeXml(siteUrl)}/feed.xml" rel="self" type="application/rss+xml" />
+    <link>${escapeXml(`${siteUrl}${route("home")}`)}</link>
+    <atom:link href="${escapeXml(`${siteUrl}${route("feed")}`)}" rel="self" type="application/rss+xml" />
     <language>en-gb</language>${lastBuildDate}
     ${projects.join("\n")}
   </channel>

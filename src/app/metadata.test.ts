@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import type { Metadata } from "next";
@@ -21,6 +21,24 @@ import {
 // adding it to a list here. Failures name the page and what's missing.
 
 const appDir = path.join(process.cwd(), "src", "app");
+
+const permanentRedirects = [
+  {
+    path: "/new-to-open-source",
+    file: "new-to-open-source/page.tsx",
+    namedRoute: "first-pr",
+    destination: "/first-pr",
+  },
+  {
+    path: "/submit-project",
+    file: "submit-project/page.tsx",
+    namedRoute: "projects.submit",
+    destination: "/projects/submit",
+  },
+] as const;
+const permanentRedirectPaths = new Set<string>(
+  permanentRedirects.map(({ path }) => path),
+);
 
 interface PageModule {
   metadata?: Metadata;
@@ -80,6 +98,10 @@ async function loadPages(): Promise<{
 
   for (const file of files) {
     const route = routeFor(file);
+    // Legacy aliases only redirect; the canonical pages own their metadata.
+    if (permanentRedirectPaths.has(route)) {
+      continue;
+    }
     const pageModule = (await import(
       pathToFileURL(path.join(appDir, file)).href
     )) as PageModule;
@@ -258,6 +280,21 @@ describe("page metadata", () => {
       "sitemap should list every page and project exactly once",
     ).toEqual({ missing: [], extra: [], duplicates: [] });
   });
+
+  it.each(permanentRedirects)(
+    "$path permanently redirects to $destination",
+    ({ path: legacyPath, file, namedRoute, destination }) => {
+      const source = readFileSync(path.join(appDir, file), "utf8");
+
+      expect(source).toContain("permanentRedirect");
+      expect(source).toContain(`permanentRedirect(route("${namedRoute}"))`);
+      expect(staticPaths).not.toContain(legacyPath);
+      expect(staticPaths).toContain(destination);
+      expect(sitemap().map(({ url }) => url)).toContain(
+        `${siteUrl}${destination}`,
+      );
+    },
+  );
 
   it("says a project is looking for contributors in search results", () => {
     const project = getProjects()[0];
