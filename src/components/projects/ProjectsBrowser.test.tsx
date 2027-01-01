@@ -67,6 +67,11 @@ async function apply(user: UserEvent) {
   await user.click(screen.getByRole("button", { name: "Apply filters" }));
 }
 
+async function chooseOption(user: UserEvent, label: string, option: string) {
+  await user.click(screen.getByLabelText(label));
+  await user.click(await screen.findByRole("option", { name: option }));
+}
+
 const mockLanguages = ["JavaScript", "C++"];
 const mockTopics = ["music", "parser", "data"];
 
@@ -327,7 +332,7 @@ describe("ProjectsBrowser", () => {
     });
 
     expect(input).toHaveValue("");
-    expect(screen.getByLabelText("Topic")).toHaveValue("music");
+    expect(screen.getByLabelText("Topic")).toHaveTextContent("music");
     expect(
       screen.getByRole("link", { name: "Music Player" }),
     ).toBeInTheDocument();
@@ -403,9 +408,9 @@ describe("ProjectsBrowser", () => {
     );
 
     await user.type(screen.getByLabelText("Search projects"), "a");
-    await user.selectOptions(screen.getByLabelText("Language"), "C++");
-    await user.selectOptions(screen.getByLabelText("Kind of help"), "docs");
-    await user.selectOptions(screen.getByLabelText("Topic"), "data");
+    await chooseOption(user, "Language", "C++");
+    await chooseOption(user, "Kind of help", "Docs and writing");
+    await chooseOption(user, "Topic", "data");
     expect(screen.getByText("2 projects found")).toBeInTheDocument();
     expect(window.location.search).toBe("");
 
@@ -449,7 +454,7 @@ describe("ProjectsBrowser", () => {
       />,
     );
 
-    await user.selectOptions(screen.getByLabelText("Kind of help"), "docs");
+    await chooseOption(user, "Kind of help", "Docs and writing");
     await apply(user);
 
     expect(
@@ -489,7 +494,7 @@ describe("ProjectsBrowser", () => {
     expect(toggle).toHaveAttribute("aria-expanded", "false");
 
     await user.keyboard("{Enter}");
-    await user.selectOptions(screen.getByLabelText("Topic"), "music");
+    await chooseOption(user, "Topic", "music");
     await apply(user);
     expect(toggle).toHaveAttribute("aria-expanded", "false");
     expect(panel).toHaveClass("hidden");
@@ -510,7 +515,7 @@ describe("ProjectsBrowser", () => {
       screen.getByRole("button", { name: "Filters (2)" }),
     ).toBeInTheDocument();
 
-    await user.selectOptions(screen.getByLabelText("Kind of help"), "code");
+    await chooseOption(user, "Kind of help", "Code");
     expect(
       screen.getByRole("button", { name: "Filters (2)" }),
     ).toBeInTheDocument();
@@ -534,10 +539,7 @@ describe("ProjectsBrowser", () => {
       />,
     );
 
-    const languageSelect = screen.getByLabelText(
-      "Language",
-    ) as HTMLSelectElement;
-    await user.selectOptions(languageSelect, "JavaScript");
+    await chooseOption(user, "Language", "JavaScript");
     await apply(user);
 
     expect(
@@ -558,8 +560,7 @@ describe("ProjectsBrowser", () => {
       />,
     );
 
-    const topicSelect = screen.getByLabelText("Topic") as HTMLSelectElement;
-    await user.selectOptions(topicSelect, "music");
+    await chooseOption(user, "Topic", "music");
     await apply(user);
 
     expect(
@@ -580,13 +581,8 @@ describe("ProjectsBrowser", () => {
       />,
     );
 
-    const languageSelect = screen.getByLabelText(
-      "Language",
-    ) as HTMLSelectElement;
-    const topicSelect = screen.getByLabelText("Topic") as HTMLSelectElement;
-
-    await user.selectOptions(languageSelect, "C++");
-    await user.selectOptions(topicSelect, "music");
+    await chooseOption(user, "Language", "C++");
+    await chooseOption(user, "Topic", "music");
     await apply(user);
 
     expect(
@@ -612,7 +608,7 @@ describe("ProjectsBrowser", () => {
     ) as HTMLSelectElement;
 
     await user.type(searchInput, "music");
-    await user.selectOptions(languageSelect, "JavaScript");
+    await chooseOption(user, "Language", "JavaScript");
     await apply(user);
 
     expect(

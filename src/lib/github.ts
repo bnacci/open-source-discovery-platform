@@ -17,6 +17,10 @@ export type LatestIssue = {
   title: string;
   url: string;
   createdAt: string;
+  number?: number;
+  author?: string;
+  comments?: number;
+  labels?: { name: string; color: string }[];
 };
 
 type IssueSearch = {
@@ -153,6 +157,10 @@ async function searchOpenIssues(
         html_url: string;
         created_at: string;
         assignees: unknown[];
+        number: number;
+        comments: number;
+        user: { login: string } | null;
+        labels: { name: string; color: string }[];
       }[];
     } = await response.json();
     const newest = items.find((issue) => issue.assignees.length === 0);
@@ -163,6 +171,10 @@ async function searchOpenIssues(
         title: newest.title,
         url: newest.html_url,
         createdAt: newest.created_at,
+        number: newest.number,
+        author: newest.user?.login,
+        comments: newest.comments,
+        labels: newest.labels.map(({ name, color }) => ({ name, color })),
       },
     };
   } catch (error) {
@@ -195,7 +207,10 @@ export async function getLatestIssues(
 ): Promise<LatestIssue[]> {
   const issues = await Promise.all(
     projects.map(async (project) => {
-      const matchedLabels = await getMatchedLabels(project.repoUrl);
+      const matchedLabels =
+        project.issueLabels?.beginner === undefined
+          ? await getMatchedLabels(project.repoUrl)
+          : project.matchedLabels;
       const { beginner } = getIssueLabels({ ...project, matchedLabels });
       const found =
         beginner.length > 0

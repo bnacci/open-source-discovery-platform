@@ -1,11 +1,13 @@
 ﻿"use client";
 
-import { useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
+import { useRef, useState } from "react";
 import { ProjectFilters } from "@/components/projects/ProjectFilters";
 import { ProjectList } from "@/components/projects/ProjectList";
-import { filterProjects, normalizeProjectFilters } from "@/lib/projectHelpers";
+import { Button } from "@/components/shared/Button";
+import { helpTypeLabels } from "@/lib/listingRules";
 import type { Project, ProjectFilterValues } from "@/lib/projectHelpers";
+import { filterProjects, normalizeProjectFilters } from "@/lib/projectHelpers";
 
 const FILTER_KEYS = ["language", "topic", "help", "q"] as const;
 
@@ -45,6 +47,7 @@ export function ProjectsBrowser({
   }
 
   const filtered = filterProjects(projects, selected);
+  const active = FILTER_KEYS.filter((key) => selected[key]);
 
   function show(values: ProjectFilterValues) {
     const next = new URLSearchParams();
@@ -71,6 +74,11 @@ export function ProjectsBrowser({
     searchInputRef.current?.focus();
   }
 
+  function remove(key: (typeof FILTER_KEYS)[number]) {
+    show({ ...selected, [key]: undefined });
+    searchInputRef.current?.focus();
+  }
+
   return (
     <>
       <ProjectFilters
@@ -88,31 +96,59 @@ export function ProjectsBrowser({
         onClear={clear}
         searchInputRef={searchInputRef}
       />
-      <p
-        className="mt-4 text-sm text-slate-700"
-        aria-live="polite"
-        aria-atomic="true"
-      >
-        {filtered.length} {filtered.length === 1 ? "project" : "projects"} found
-      </p>
+      <div className="mt-5 flex flex-wrap items-center gap-3">
+        <p
+          className="text-sm font-medium text-foreground"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          {filtered.length} {filtered.length === 1 ? "project" : "projects"}{" "}
+          found
+        </p>
+        {active.map((key) => {
+          const label =
+            key === "help" && selected.help
+              ? helpTypeLabels[selected.help]
+              : selected[key];
+
+          return (
+            <Button
+              key={key}
+              type="button"
+              variant="outline"
+              onClick={() => remove(key)}
+              aria-label={`Remove filter: ${label}`}
+              className="inline-flex min-h-9 min-w-0 items-center gap-2 rounded-full border-primary bg-card px-3 text-sm text-foreground hover:bg-chip-background"
+            >
+              {label}
+              <span aria-hidden="true">×</span>
+            </Button>
+          );
+        })}
+      </div>
       {filtered.length === 0 ? (
         <div
-          className="mt-8 rounded-lg border border-black/10 bg-white p-6 text-center"
+          className="mt-8 rounded-xl border-2 border-dashed border-border bg-card px-6 py-12 text-center"
           role="status"
         >
-          <p className="font-medium text-slate-900">
+          <p className="text-lg font-semibold text-heading">
             No projects match these filters.
           </p>
-          <p className="mt-2 text-sm text-slate-700">
+          <p className="mt-2 text-muted">
             Try removing a filter or{" "}
-            <button type="button" className="link" onClick={clearAndFocus}>
+            <Button
+              type="button"
+              variant="link"
+              className="inline min-h-0 min-w-0 border-0 p-0 text-base"
+              onClick={clearAndFocus}
+            >
               clear all filters
-            </button>
+            </Button>
             .
           </p>
         </div>
       ) : (
-        <div className="mt-8">
+        <div className="mt-6">
           <ProjectList projects={filtered} />
         </div>
       )}

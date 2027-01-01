@@ -38,7 +38,7 @@ describe("BeforeYouStart", () => {
     expect(linkTo("a good first issue (opens in a new tab)")).toBe(
       `${project.repoUrl}/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22`,
     );
-    expect(linkTo("Read the steps")).toBe("/new-to-open-source");
+    expect(linkTo("Read the steps")).toBe("/first-pr");
   });
 
   it("leaves out a file the project doesn't have", () => {
@@ -49,8 +49,22 @@ describe("BeforeYouStart", () => {
       />,
     );
 
-    expect(screen.getAllByRole("listitem")).toHaveLength(3);
+    expect(screen.getAllByRole("listitem")).toHaveLength(2);
     expect(screen.queryByText(/Code of Conduct/)).not.toBeInTheDocument();
+  });
+
+  it("keeps the issue step when neither contributor file is available", () => {
+    render(
+      <BeforeYouStart
+        project={{ ...project, issueCounts: { beginner: 0 } }}
+        guides={{}}
+      />,
+    );
+
+    expect(screen.getAllByRole("listitem")).toHaveLength(1);
+    expect(linkTo("an issue (opens in a new tab)")).toBe(
+      `${project.repoUrl}/issues`,
+    );
   });
 
   it("links both files to the repository when GitHub didn't answer", () => {
