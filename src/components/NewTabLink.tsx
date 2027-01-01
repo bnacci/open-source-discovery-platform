@@ -16,6 +16,7 @@ export function NewTabLink({
       target="_blank"
       rel="noopener noreferrer"
       className={className}
+      data-size="xs"
     >
       {/* One element, so that the underline has no gaps. */}
       <span>
