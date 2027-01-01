@@ -6,6 +6,13 @@ export const siteDescription =
 export const repoUrl =
   "https://github.com/hannahro15/open-source-discovery-platform";
 
+export const maintainerUrl = "https://github.com/hannahro15";
+
+export const contributingGuideUrl = `${repoUrl}/blob/main/CONTRIBUTING.md`;
+
+export const goodFirstIssuesUrl =
+  `${repoUrl}/issues?q=is%3Aopen+label%3A%22good+first+issue%22`;
+
 export const listingIssueUrl = `${repoUrl}/issues/new?template=listing.yml`;
 
 export const siteUrl = "https://open-source-discovery-platform.vercel.app";
