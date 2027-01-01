@@ -1,7 +1,8 @@
 import { NewTabLink } from "@/components/NewTabLink";
 import { getIssueLinks, type Project } from "@/lib/projectHelpers";
 
-const linkLayout = "items-center gap-1 text-sm font-medium";
+const linkLayout =
+  "max-w-full items-center gap-1 font-medium whitespace-normal";
 
 // Shared by the project cards and each project's own page.
 export function ProjectLinks({ project }: { project: Project }) {
@@ -11,8 +12,7 @@ export function ProjectLinks({ project }: { project: Project }) {
         <NewTabLink
           key={group}
           href={url}
-          // .btn-outline sets its own display, which only ! overrides.
-          className={`${linkLayout} ${group === "beginner" ? "btn-outline inline-flex!" : "link inline-flex"}`}
+          className={`${linkLayout} inline-flex ${group === "beginner" ? "btn-outline" : "link"}`}
         >
           {text} <span className="sr-only">in {project.name}</span>
         </NewTabLink>
