@@ -1,52 +1,78 @@
+import { cacheLife } from "next/cache";
 import Link from "next/link";
-import { repoUrl } from "@/lib/site";
+import {
+  contributingGuideUrl,
+  goodFirstIssuesUrl,
+  listingIssueUrl,
+  maintainerUrl,
+  repoUrl,
+  siteName,
+} from "@/lib/site";
 
 const links = [
-  { href: repoUrl, label: "GitHub repository", external: true },
-  {
-    href: `${repoUrl}/blob/main/CONTRIBUTING.md`,
-    label: "Contributing guide",
-    external: true,
-  },
-  {
-    href: `${repoUrl}/blob/main/CODE_OF_CONDUCT.md`,
-    label: "Code of Conduct",
-    external: true,
-  },
-  { href: "/guidelines", label: "What can be listed", external: false },
-  { href: "/faq", label: "FAQ", external: false },
-  { href: "/privacy", label: "Privacy policy", external: false },
-];
+  { href: repoUrl, label: "GitHub repository" },
+  { href: contributingGuideUrl, label: "Contributing guide" },
+  { href: goodFirstIssuesUrl, label: "Good first issues" },
+  { href: `${repoUrl}/blob/main/CODE_OF_CONDUCT.md`, label: "Code of Conduct" },
+  { href: listingIssueUrl, label: "Report a listing" },
+  { href: "/faq#support", label: "Sponsor" },
+  // Keep this link here until it moves to the navbar in #177.
+  { href: "/guidelines", label: "What can be listed" },
+] as const;
 
 const linkClassName =
-  "inline-flex min-h-11 items-center rounded text-surface-foreground hover:text-surface-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
+  "inline-flex min-h-11 max-w-full items-center rounded text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus motion-reduce:transition-none";
 
-export function SiteFooter() {
+async function getCopyrightYear() {
+  "use cache";
+  cacheLife("max");
+  return new Date().getFullYear();
+}
+
+export async function SiteFooter() {
+  const year = await getCopyrightYear();
+
   return (
-    <footer className="mt-auto border-t border-surface-border bg-surface py-8 text-sm text-surface-muted">
-      <div className="mx-auto flex max-w-5xl flex-col gap-4 px-6 sm:flex-row sm:items-center sm:justify-between">
+    <footer className="footer-illustration mt-auto py-30 text-sm text-foreground">
+      <div className="mx-auto flex max-w-5xl flex-col items-center gap-2 px-6 text-center">
         <nav aria-label="Footer">
-          <ul className="flex flex-wrap gap-x-5 gap-y-2">
-            {links.map(({ href, label, external }) => (
+          <ul className="flex flex-wrap justify-center gap-x-5 gap-y-1">
+            {links.map(({ href, label }) => (
               <li key={href}>
-                {external ? (
-                  <a className={linkClassName} href={href}>
-                    {label}
-                  </a>
-                ) : (
-                  <Link className={linkClassName} href={href}>
+                {href.startsWith("/") ? (
+                  <Link href={href} className={linkClassName}>
                     {label}
                   </Link>
+                ) : (
+                  <a href={href} className={linkClassName}>
+                    {label}
+                  </a>
                 )}
               </li>
             ))}
           </ul>
         </nav>
-        <p>
-          Open source under the{" "}
-          <a className={linkClassName} href={`${repoUrl}/blob/main/LICENSE`}>
+
+        <p className="mt-1 flex max-w-full flex-wrap items-center justify-center gap-x-3 border-t border-surface-border pt-2 text-muted">
+          <span>© {year} The {siteName} contributors</span>
+          <span aria-hidden="true">·</span>
+          <span>
+            Made by{" "}
+            <a href={maintainerUrl} className={linkClassName}>
+              hannahro15
+            </a>
+          </span>
+          <span aria-hidden="true">·</span>
+          <a
+            href={`${repoUrl}/blob/main/LICENSE`}
+            className={`${linkClassName} underline`}
+          >
             MIT License
           </a>
+          <span aria-hidden="true">·</span>
+          <Link href="/privacy" className={linkClassName}>
+            Privacy policy
+          </Link>
         </p>
       </div>
     </footer>
